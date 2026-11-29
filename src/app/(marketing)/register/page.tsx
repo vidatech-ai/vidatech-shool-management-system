@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { CheckCircle2, PhoneCall, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, CheckCircle2, PhoneCall, ShieldCheck } from "lucide-react";
+import LoginButton from "@/components/marketing/LoginButton";
 import RegisterShell from "./parts/RegisterShell";
 
 export const metadata = { title: "Start your free trial" };
@@ -15,6 +17,20 @@ export default function Page() {
     <main className="relative isolate bg-slate-50">
       <Image src="/images/register-bg.png" alt="" fill sizes="100vw" className="-z-10 object-cover" priority />
       <div className="absolute inset-0 -z-10 bg-white/30" aria-hidden />
+      <div className="relative mx-auto flex max-w-6xl px-4 pt-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-xl bg-white/90 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white"
+        >
+          <ArrowLeft size={16} aria-hidden /> Back to home
+        </Link>
+        <LoginButton className="ml-auto inline-flex items-center rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:brightness-110">
+          Log in
+        </LoginButton>
+        <LoginButton className="ml-auto inline-flex items-center rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:brightness-110">
+          Log in
+        </LoginButton>
+      </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-5 lg:py-16">
         <section
           className="relative self-start overflow-hidden rounded-3xl bg-brand-primary p-8 text-white lg:sticky lg:top-24 lg:col-span-2 lg:p-10"
