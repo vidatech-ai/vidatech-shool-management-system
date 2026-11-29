@@ -5,6 +5,7 @@ import ThemeToggle from "@/components/theme/ThemeToggle";
 import { NAV_ITEMS } from "./nav-items";
 import NavPanel from "./NavPanel";
 import MobileMenu from "./MobileMenu";
+import LoginButton from "./LoginButton";
 
 export default function SiteHeader() {
   return (
@@ -30,12 +31,9 @@ export default function SiteHeader() {
         </nav>
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <Link
-            href="/find-school"
-            className="hidden rounded-xl border-2 border-brand-primary px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-primary/20 sm:block"
-          >
+          <LoginButton className="hidden rounded-xl border-2 border-brand-primary px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-primary/20 sm:block">
             Login
-          </Link>
+          </LoginButton>
           <Link
             href="/register"
             className="hidden items-center gap-2 rounded-xl bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 sm:flex"

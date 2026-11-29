@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { NAV_ITEMS } from "./nav-items";
+import LoginButton from "./LoginButton";
 
 const row = "block rounded-lg px-3 py-2 text-white hover:bg-white/10";
 
@@ -36,7 +37,7 @@ export default function MobileMenu() {
           ))}
         </ul>
         <div className="mt-3 grid gap-2 border-t border-white/10 pt-3 sm:hidden">
-          <Link href="/find-school" className="rounded-xl border-2 border-brand-primary px-4 py-2 text-center font-semibold text-white">Login</Link>
+          <LoginButton className="rounded-xl border-2 border-brand-primary px-4 py-2 text-center font-semibold text-white">Login</LoginButton>
           <Link href="/register" className="rounded-xl bg-brand-primary px-4 py-2 text-center font-semibold text-white">Register School</Link>
         </div>
       </div>
