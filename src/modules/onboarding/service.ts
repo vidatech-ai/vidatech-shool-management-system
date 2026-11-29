@@ -21,7 +21,11 @@ export async function registerTrialSchool(input: RegisterInput): Promise<Registe
       data: {
         name: input.schoolName,
         slug: input.slug,
+        code: input.code,
+        type: input.type,
+        address: input.address,
         county: input.county,
+        subCounty: input.subCounty,
         email: input.schoolEmail,
         phone: input.phone,
         enabledStages: input.stages,
@@ -36,6 +40,7 @@ export async function registerTrialSchool(input: RegisterInput): Promise<Registe
             firstName: input.firstName,
             lastName: input.lastName,
             email: input.adminEmail,
+            phone: input.adminPhone,
             passwordHash,
           },
         },
@@ -45,7 +50,11 @@ export async function registerTrialSchool(input: RegisterInput): Promise<Registe
     return { ok: true, slug: school.slug };
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
-      return { ok: false, status: 409, error: "That subdomain is already taken, choose another" };
+      const t = String(e.meta?.target ?? "");
+      const error = t.includes("code")
+        ? "That school code is already registered"
+        : "That web address is already taken, choose another";
+      return { ok: false, status: 409, error };
     }
     throw e;
   }

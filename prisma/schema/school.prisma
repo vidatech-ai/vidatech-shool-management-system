@@ -7,6 +7,10 @@ model School {
   email         String
   phone         String?
   enabledStages EducationStage[]
+  code          String?          @unique
+  type          SchoolType?
+  address       String?
+  subCounty     String?
 
   logoUrl        String?
   motto          String?
@@ -76,4 +80,11 @@ model School {
   @@index([status])
   @@index([subscriptionExpiresAt])
   @@map("schools")
+}
+
+enum SchoolType {
+  PUBLIC
+  PRIVATE
+  INTERNATIONAL
+  SPECIAL_NEEDS
 }
