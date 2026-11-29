@@ -27,9 +27,6 @@ export default function Page() {
         <LoginButton className="ml-auto inline-flex items-center rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:brightness-110">
           Log in
         </LoginButton>
-        <LoginButton className="ml-auto inline-flex items-center rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:brightness-110">
-          Log in
-        </LoginButton>
       </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-5 lg:py-16">
         <section
